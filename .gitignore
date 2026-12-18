@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+catboost_info/
+app/advisor.db
+app/model_cache/
+.venv/
+venv/
+.idea/

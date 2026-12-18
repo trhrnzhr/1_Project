@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GPA Predictor{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home') }}">GPA Predictor</a>
+    <ul class="navbar-nav flex-row flex-wrap gap-3">
+      {% for ep, name in [('home','Dashboard'),('predict_page','Predict'),('students_page','Students'),('classes_page','Classes'),('evidence','Model results')] %}
+      {% set on = nav == ep or (ep=='students_page' and nav=='student_page') or (ep=='classes_page' and nav=='class_page') %}
+      <li class="nav-item"><a class="nav-link {{ 'active' if on }}" {% if on %}aria-current="page"{% endif %} href="{{ url_for(ep) }}">{{ name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+<div class="container pb-5 flex-grow-1">
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="alert alert-warning mt-3 mb-0">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</div>
+<footer class="border-top bg-white py-3">
+  <div class="container text-muted">CSC649 Group SynapseSisters · Proof of concept trained on the Kaggle "Impact of AI on Students" dataset, which is probably simulated. Results show patterns, not advice. Data is saved only on this computer.</div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,13 @@
+Student_ID,Pre_Semester_GPA,Major_Category,Year_of_Study,Traditional_Study_Hours,Institutional_Policy,Weekly_GenAI_Hours,Primary_Use_Case,Prompt_Engineering_Skill,Tool_Diversity,Paid_Subscription,Perceived_AI_Dependency
+129431,3.578,STEM,Junior,13.72,Allowed_With_Citation,3.82,Direct_Answer_Generation,Beginner,2,0,2
+127751,2.827,STEM,Sophomore,6.54,Allowed_With_Citation,0.62,Ideation,Beginner,2,0,4
+147783,3.249,Medical,Senior,15.22,Allowed_With_Citation,4.06,Debugging/Troubleshooting,Intermediate,3,0,5
+110499,3.063,STEM,Junior,5.25,Strict_Ban,1.79,Summarizing_Reading,Advanced,5,0,4
+124748,3.411,Arts,Senior,13.09,Allowed_With_Citation,7.92,Copywriting/Drafting,Beginner,3,0,1
+118648,3.196,Business,Sophomore,13.06,Allowed_With_Citation,0.86,Ideation,Advanced,4,0,3
+109124,2.754,Medical,Freshman,12.21,Allowed_With_Citation,2.2,Ideation,Advanced,4,0,2
+115776,3.42,Business,Sophomore,15.86,Strict_Ban,4.58,Direct_Answer_Generation,Advanced,4,0,3
+135531,3.447,Medical,Freshman,13.85,Actively_Encouraged,0.14,Ideation,Intermediate,5,0,2
+125894,2.82,Business,Sophomore,1.0,Strict_Ban,16.04,Ideation,Beginner,1,0,7
+123076,2.521,Business,Senior,12.04,Allowed_With_Citation,11.42,Direct_Answer_Generation,Intermediate,1,1,5
+115092,3.412,Business,Freshman,6.6,Actively_Encouraged,1.37,Debugging/Troubleshooting,Beginner,1,0,3

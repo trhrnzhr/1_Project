@@ -1,0 +1,17 @@
+{# GPA scale 1.0 to 4.0 with the likely range, prediction, prior GPA and the without-GenAI prediction #}
+{% set W = 560 %}{% set L = 20 %}{% set R = 540 %}
+{% macro x(v) %}{{ (L + (v - 1) / 3 * (R - L)) | round(1) }}{% endmacro %}
+<svg class="scale w-100" viewBox="0 0 {{ W }} 70" role="img" aria-label="Predicted GPA {{ r.pred|gpa }}, likely range {{ r.lo|gpa }} to {{ r.hi|gpa }}">
+  <rect x="{{ L }}" y="22" width="{{ R - L }}" height="10" rx="5" fill="#e9ecef"/>
+  <rect x="{{ x(r.lo) }}" y="22" width="{{ [ (r.hi - r.lo)/3*(R-L), 3 ]|max|round(1) }}" height="10" rx="5" fill="#9ec5fe"/>
+  <circle cx="{{ x(r.pred_no) }}" cy="27" r="5" fill="#fff" stroke="#6c757d" stroke-width="1.5"/>
+  <circle cx="{{ x(r.pred) }}" cy="27" r="7" fill="#0d6efd"/>
+  <line x1="{{ x(r.prior) }}" x2="{{ x(r.prior) }}" y1="14" y2="40" stroke="#212529" stroke-width="1.5" stroke-dasharray="3 2"/>
+  {% for v in [1.0,1.5,2.0,2.5,3.0,3.5,4.0] %}<text x="{{ x(v) }}" y="58" text-anchor="middle">{{ '%.1f' % v }}</text>{% endfor %}
+</svg>
+<div class="d-flex flex-wrap gap-3 small text-muted">
+  <span><span class="d-inline-block rounded-circle bg-primary" style="width:10px;height:10px"></span> Prediction</span>
+  <span><span class="d-inline-block rounded" style="width:18px;height:8px;background:#9ec5fe"></span> Likely range (90%)</span>
+  <span><span class="d-inline-block rounded-circle border border-secondary" style="width:10px;height:10px"></span> Without GenAI habits</span>
+  <span>┆ Prior GPA</span>
+</div>

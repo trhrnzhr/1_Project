@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Students · GPA Predictor{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Saved students</h1><p class="text-muted mb-0">Each record keeps the inputs, the prediction when it was saved, and your notes.</p></div>
+<div class="card">
+{% if students %}<div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Name / ID</th><th class="text-end">Prior GPA</th><th class="text-end">Predicted</th><th class="text-end">Likely range</th><th class="text-end">Notes</th><th>Saved</th></tr></thead><tbody>
+  {% for s in students %}<tr><td><a href="{{ url_for('student_page', sid=s.id) }}">{{ s.label }}</a></td><td class="text-end tabular">{{ (s.inputs|load).Pre_Semester_GPA|gpa }}</td><td class="text-end tabular">{{ s.pred|gpa }}</td><td class="text-end tabular">{{ s.lo|gpa }}–{{ s.hi|gpa }}</td><td class="text-end">{{ s.n_notes }}</td><td class="small text-muted">{{ s.created }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="card-body text-muted">Nothing saved yet. <a href="{{ url_for('predict_page') }}">Predict a student</a> and press Save.</div>{% endif %}
+</div>
+{% endblock %}

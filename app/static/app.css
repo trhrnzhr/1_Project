@@ -1,0 +1,21 @@
+/* Small additions on top of Bootstrap 5 */
+body{background:#f4f6f9}
+.navbar-brand{font-weight:600}
+.page-head{padding:1.5rem 0 1rem}
+.page-head h1{font-size:1.6rem;font-weight:600;margin:0}
+.card{border-color:#e3e6eb}
+.card-header{background:#fff;font-weight:600}
+.stat .num{font-size:1.9rem;font-weight:600;line-height:1.1}
+.big-gpa{font-size:3rem;font-weight:600;line-height:1}
+.tabular{font-variant-numeric:tabular-nums}
+.scale text{font-size:11px;fill:#6c757d}
+.factor{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;gap:.6rem;align-items:center;font-size:.9rem;padding:.2rem 0}
+.factor .track{position:relative;height:8px;background:#eef0f3;border-radius:4px}
+.factor .track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #adb5bd}
+.factor .fill{position:absolute;top:0;bottom:0;border-radius:4px}
+.factor .val{text-align:right;font-variant-numeric:tabular-nums}
+.form-range-value{min-width:3rem;text-align:right;font-variant-numeric:tabular-nums}
+.sticky-md{position:sticky;top:1rem}
+.drop-zone{border:2px dashed #ced4da;border-radius:.5rem;padding:1.25rem;text-align:center;background:#fff}
+.drop-zone.over{border-color:#0d6efd;background:#eef4ff}
+footer{font-size:.82rem}

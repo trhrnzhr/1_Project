@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Predict · GPA Predictor{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Predict a student</h1><p class="text-muted mb-0">The result updates as you change the details. Save it to keep it with your notes.</p></div>
+<div class="mb-3 d-flex flex-wrap align-items-center gap-2 small"><span class="text-muted">Examples:</span>
+  {% for k, (name, _) in examples.items() %}<a class="btn btn-sm {{ 'btn-secondary' if example == k else 'btn-outline-secondary' }}" href="{{ url_for('predict_page', example=k) }}">{{ name }}</a>{% endfor %}
+</div>
+<form id="form" method="post" action="{{ url_for('save_student') }}" class="row g-3">
+  <div class="col-lg-5">
+    <div class="card mb-3"><div class="card-header">Academic background</div><div class="card-body">
+      <div class="mb-3"><label class="form-label" for="Pre_Semester_GPA">Prior semester GPA</label>
+        <input class="form-control" type="number" id="Pre_Semester_GPA" name="Pre_Semester_GPA" min="1" max="4" step="0.01" value="{{ start.Pre_Semester_GPA }}" required>
+        <div class="form-text">Between 1.00 and 4.00</div></div>
+      {% for c in ['Major_Category','Year_of_Study','Institutional_Policy'] %}
+      <div class="mb-3"><label class="form-label" for="{{ c }}">{{ labels[c] }}</label>
+        <select class="form-select" id="{{ c }}" name="{{ c }}">{% for v in cats[c] %}<option value="{{ v }}" {{ 'selected' if start[c] == v }}>{{ v|pretty }}</option>{% endfor %}</select></div>
+      {% endfor %}
+      <div><label class="form-label d-flex justify-content-between" for="Traditional_Study_Hours">Study hours per week <span class="form-range-value" id="o-Traditional_Study_Hours"></span></label>
+        <input class="form-range" type="range" id="Traditional_Study_Hours" name="Traditional_Study_Hours" min="1" max="36" step="0.5" value="{{ start.Traditional_Study_Hours }}"></div>
+    </div></div>
+    <div class="card"><div class="card-header">GenAI usage</div><div class="card-body">
+      <div class="mb-3"><label class="form-label d-flex justify-content-between" for="Weekly_GenAI_Hours">GenAI hours per week <span class="form-range-value" id="o-Weekly_GenAI_Hours"></span></label>
+        <input class="form-range" type="range" id="Weekly_GenAI_Hours" name="Weekly_GenAI_Hours" min="0" max="40" step="0.5" value="{{ start.Weekly_GenAI_Hours }}"></div>
+      {% for c in ['Primary_Use_Case','Prompt_Engineering_Skill'] %}
+      <div class="mb-3"><label class="form-label" for="{{ c }}">{{ labels[c] }}</label>
+        <select class="form-select" id="{{ c }}" name="{{ c }}">{% for v in cats[c] %}<option value="{{ v }}" {{ 'selected' if start[c] == v }}>{{ v|pretty }}</option>{% endfor %}</select></div>
+      {% endfor %}
+      <div class="mb-3"><label class="form-label d-flex justify-content-between" for="Tool_Diversity">Number of AI tools used <span class="form-range-value" id="o-Tool_Diversity"></span></label>
+        <input class="form-range" type="range" id="Tool_Diversity" name="Tool_Diversity" min="1" max="5" step="1" value="{{ start.Tool_Diversity }}"></div>
+      <div class="mb-3"><label class="form-label d-flex justify-content-between" for="Perceived_AI_Dependency">AI dependency (1 low – 10 high) <span class="form-range-value" id="o-Perceived_AI_Dependency"></span></label>
+        <input class="form-range" type="range" id="Perceived_AI_Dependency" name="Perceived_AI_Dependency" min="1" max="10" step="1" value="{{ start.Perceived_AI_Dependency }}"></div>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="Paid_Subscription" name="Paid_Subscription" value="1" {{ 'checked' if start.Paid_Subscription }}>
+        <label class="form-check-label" for="Paid_Subscription">Has a paid AI subscription</label></div>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card sticky-md"><div class="card-header d-flex justify-content-between"><span>Prediction</span><span class="text-muted fw-normal small">post-semester GPA</span></div>
+      <div class="card-body" id="result" aria-live="polite"><p class="text-muted mb-0">Calculating…</p></div>
+      <div class="card-footer bg-white">
+        <div class="row g-2 align-items-end">
+          <div class="col-md-5"><label class="form-label small mb-1" for="label">Name or student ID</label><input class="form-control" id="label" name="label" maxlength="80" placeholder="e.g. 2024123456"></div>
+          <div class="col-md-5"><label class="form-label small mb-1" for="note">Note (optional)</label><input class="form-control" id="note" name="note" maxlength="2000" placeholder="e.g. Met on 18 Dec"></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Save</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='predict.js') }}"></script>{% endblock %}

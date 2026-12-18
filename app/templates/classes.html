@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Classes · GPA Predictor{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Classes</h1><p class="text-muted mb-0">Upload a CSV with one student per row. Students predicted below the threshold are marked <span class="badge text-bg-danger">Review</span>, and students whose likely range reaches below it are marked <span class="badge text-bg-warning">Borderline</span>.</p></div>
+<div class="card mb-4"><div class="card-header">Upload a class</div><div class="card-body">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-lg-7">
+    <div class="drop-zone mb-2" id="drop"><div class="mb-2"><b id="dropname">Drag a CSV file here</b> or choose one</div><input class="form-control" type="file" id="csvfile" name="csvfile" accept=".csv,text/csv"></div>
+    <label class="form-label small text-muted" for="csvtext">Or paste CSV text</label>
+    <textarea class="form-control font-monospace small" id="csvtext" name="csvtext" rows="5" spellcheck="false"></textarea>
+    <div class="d-flex gap-2 mt-2"><button class="btn btn-outline-secondary btn-sm" type="button" id="sample">Load 12 sample students</button><button class="btn btn-outline-secondary btn-sm" type="button" id="header">Copy CSV header</button></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="mb-3"><label class="form-label" for="name">Class name</label><input class="form-control" id="name" name="name" maxlength="80" placeholder="e.g. CS230 5C, Mar–Jul 2027"></div>
+    <div class="mb-3"><label class="form-label" for="threshold">Flag students predicted below</label><input class="form-control" type="number" id="threshold" name="threshold" min="1" max="4" step="0.1" value="2.5"></div>
+    <p class="form-text">Columns needed: {{ header.split(',')[1:]|join(', ') }}. Student_ID is optional. Paid_Subscription is 0 or 1.</p>
+    <button class="btn btn-primary" type="submit">Upload and predict</button>
+  </div>
+</form>
+</div></div>
+<div class="card"><div class="card-header">Uploaded classes</div>
+{% if classes %}<div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Class</th><th>Uploaded</th><th class="text-end">Threshold</th><th class="text-end">Students</th><th class="text-end">Review</th><th class="text-end">Borderline</th></tr></thead><tbody>
+  {% for c in classes %}<tr><td><a href="{{ url_for('class_page', cid=c.id) }}">{{ c.name }}</a></td><td class="small text-muted">{{ c.created }}</td><td class="text-end">{{ c.threshold }}</td><td class="text-end">{{ c.n }}</td><td class="text-end">{{ c.n_review or 0 }}</td><td class="text-end">{{ c.n_border or 0 }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="card-body text-muted">No classes yet.</div>{% endif %}
+</div>
+<script type="application/json" id="sampledata">{{ sample|tojson }}</script>
+<script type="application/json" id="headerdata">{{ header|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='classes.js') }}"></script>{% endblock %}
